@@ -34,11 +34,9 @@ Diseño simple, usable, accesible y amigable
 
 Preferencias de estilos:
 - Colores (verdes y naranjas)
-- Syle Guide de Finsweet Client First V2 adapatdo para trabajar con webflow
 - Uso de medidas en rem, usando un font-size base de 10px
 - Uso de HTML5 y CSS3 nativo.
-- Uso de buenas practicas de maquetación css y si es necesario usa flexbox y css grid
-layout.
+- Uso de buenas practicas de maquetación css y si es necesario usa flexbox y css grid layout.
 - Que la webapp sea responsive.
 
 Preferencias de código:
@@ -47,13 +45,11 @@ Preferencias de código:
 - Usa siempre let o const, y no uses nunca var.
 - No uses alert, confirm o prompt, todo el feedback debe ser visual en el dom.
 - Toda alerta o ventana modal que aparezca debe tener el mismo estilo que la web.
-- No uses innerHTML, todo el contenido debe ser insertado con appendChild o previamente
-creando un elemento con document.createElement
+- No uses innerHTML, todo el contenido debe ser insertado con appendChild o  previamente creando un elemento con document.createElement
 - Cuidado con olvidar prevenir el default en los eventos submit o click.
 - Prioriza el código legible y mantenible.
 - Prioriza que el codigo sea sencillo de entender.
-- Și el agente duda, que revise las especificaciones del proyecto y si no que pregunte al
-usuario.
+- Și el agente duda, que revise las especificaciones del proyecto y si no que pregunte alusuario.
 
 Estructura de archivos:
 - carpeta (assets)

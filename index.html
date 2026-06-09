@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aplicación para llevar el seguimiento de tus hábitos personales de forma sencilla.">
+    <title>Mis Hábitos — Seguimiento diario</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <header class="cabecera">
+        <div class="cabecera__contenido">
+            <h1 class="cabecera__titulo">
+                <span class="cabecera__logo" aria-hidden="true">🌱</span>
+                Mis Hábitos
+            </h1>
+            <p class="cabecera__fecha" id="fecha-actual"></p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <!-- Resumen global y mensaje motivacional -->
+        <section class="resumen" aria-label="Resumen del día">
+            <p class="resumen__mensaje" id="mensaje-motivacional">¡Empieza creando tu primer hábito!</p>
+            <div class="resumen__barra-global" aria-hidden="true">
+                <div class="resumen__progreso" id="resumen-progreso"></div>
+            </div>
+            <p class="resumen__detalle" id="resumen-detalle">0 de 0 hábitos completados hoy</p>
+        </section>
+
+        <!-- Formulario de creación -->
+        <section class="crear" aria-labelledby="titulo-crear">
+            <h2 id="titulo-crear" class="crear__titulo">Nuevo hábito</h2>
+            <form class="crear__form" id="form-crear" novalidate>
+                <div class="campo">
+                    <label class="campo__label" for="input-nombre">Nombre del hábito</label>
+                    <input
+                        class="campo__input"
+                        type="text"
+                        id="input-nombre"
+                        name="nombre"
+                        placeholder="Ej. Beber 2 litros de agua"
+                        maxlength="60"
+                        autocomplete="off"
+                        aria-describedby="error-nombre">
+                    <span class="campo__error" id="error-nombre" role="alert"></span>
+                </div>
+
+                <div class="campo campo--icono">
+                    <span class="campo__label" id="label-icono">Icono (opcional)</span>
+                    <div class="selector-icono" role="radiogroup" aria-labelledby="label-icono" id="selector-icono"></div>
+                </div>
+
+                <button class="boton boton--primario" type="submit">Añadir hábito</button>
+            </form>
+        </section>
+
+        <!-- Lista de hábitos -->
+        <section class="lista" aria-labelledby="titulo-lista">
+            <h2 id="titulo-lista" class="lista__titulo">Tus hábitos</h2>
+            <ul class="lista__items" id="lista-habitos"></ul>
+            <p class="lista__vacia" id="lista-vacia">Todavía no tienes hábitos. ¡Crea uno para empezar tu racha!</p>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>Hecho para mejorar tus hábitos, un día a la vez. 💪</p>
+    </footer>
+
+    <!-- Contenedor de notificaciones (toasts) -->
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+    <!-- Modal genérico (confirmación / edición). Se rellena por JS -->
+    <div class="modal" id="modal" hidden>
+        <div class="modal__fondo" id="modal-fondo"></div>
+        <div class="modal__caja" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" id="modal-caja"></div>
+    </div>
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/habits.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

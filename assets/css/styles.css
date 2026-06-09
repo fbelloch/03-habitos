@@ -1,0 +1,657 @@
+/* ==========================================================================
+   Mis Hábitos — Hoja de estilos
+   Paleta: verdes y naranjas. Medidas en rem (base 10px). Responsive.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Variables y reset
+   -------------------------------------------------------------------------- */
+:root {
+    /* Verdes */
+    --verde-claro: #d6f5e3;
+    --verde: #2ecc71;
+    --verde-medio: #27ae60;
+    --verde-oscuro: #1e8449;
+
+    /* Naranjas */
+    --naranja-claro: #ffe8d1;
+    --naranja: #f39c12;
+    --naranja-medio: #e67e22;
+    --naranja-oscuro: #d35400;
+
+    /* Neutros */
+    --blanco: #ffffff;
+    --gris-fondo: #f4f9f6;
+    --gris-claro: #e4ebe7;
+    --gris-medio: #9aa7a0;
+    --gris-texto: #3a4742;
+    --rojo: #e74c3c;
+    --rojo-oscuro: #c0392b;
+
+    /* Tipografía y formas */
+    --radio: 1.2rem;
+    --radio-pequeno: 0.8rem;
+    --sombra: 0 0.4rem 1.2rem rgba(30, 132, 73, 0.12);
+    --sombra-fuerte: 0 0.8rem 2.4rem rgba(30, 132, 73, 0.22);
+    --transicion: 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Base 10px: 62.5% de 16px = 10px. Así 1rem = 10px. */
+html {
+    font-size: 62.5%;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.6rem;
+    line-height: 1.5;
+    color: var(--gris-texto);
+    background-color: var(--gris-fondo);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   2. Accesibilidad: foco visible
+   -------------------------------------------------------------------------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+    outline: 0.3rem solid var(--naranja-medio);
+    outline-offset: 0.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. Cabecera
+   -------------------------------------------------------------------------- */
+.cabecera {
+    background: linear-gradient(135deg, var(--verde-medio), var(--verde-oscuro));
+    color: var(--blanco);
+    padding: 2.4rem 1.6rem;
+    box-shadow: var(--sombra);
+}
+
+.cabecera__contenido {
+    max-width: 90rem;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.8rem;
+}
+
+.cabecera__titulo {
+    font-size: 2.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.cabecera__logo {
+    font-size: 3.2rem;
+}
+
+.cabecera__fecha {
+    font-size: 1.5rem;
+    opacity: 0.92;
+    text-transform: capitalize;
+}
+
+/* --------------------------------------------------------------------------
+   4. Contenedor principal
+   -------------------------------------------------------------------------- */
+.contenedor {
+    flex: 1;
+    width: 100%;
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: 2.4rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. Resumen global
+   -------------------------------------------------------------------------- */
+.resumen {
+    background-color: var(--blanco);
+    border-radius: var(--radio);
+    padding: 2rem;
+    box-shadow: var(--sombra);
+    border-left: 0.6rem solid var(--naranja);
+}
+
+.resumen__mensaje {
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: var(--verde-oscuro);
+    margin-bottom: 1.2rem;
+}
+
+.resumen__barra-global {
+    height: 1.2rem;
+    background-color: var(--gris-claro);
+    border-radius: 999rem;
+    overflow: hidden;
+    margin-bottom: 0.8rem;
+}
+
+.resumen__progreso {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--verde), var(--naranja));
+    border-radius: 999rem;
+    transition: width 0.4s ease;
+}
+
+.resumen__detalle {
+    font-size: 1.4rem;
+    color: var(--gris-medio);
+}
+
+/* --------------------------------------------------------------------------
+   6. Formulario de creación
+   -------------------------------------------------------------------------- */
+.crear,
+.lista {
+    background-color: var(--blanco);
+    border-radius: var(--radio);
+    padding: 2rem;
+    box-shadow: var(--sombra);
+}
+
+.crear__titulo,
+.lista__titulo {
+    font-size: 2rem;
+    color: var(--verde-oscuro);
+    margin-bottom: 1.6rem;
+}
+
+.crear__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.campo__label {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--gris-texto);
+}
+
+.campo__input {
+    font-size: 1.6rem;
+    font-family: inherit;
+    color: var(--gris-texto);
+    padding: 1.1rem 1.4rem;
+    border: 0.2rem solid var(--gris-claro);
+    border-radius: var(--radio-pequeno);
+    transition: border-color var(--transicion);
+    background-color: var(--blanco);
+}
+
+.campo__input:focus {
+    border-color: var(--verde);
+    outline: none;
+}
+
+.campo__input--error {
+    border-color: var(--rojo);
+}
+
+.campo__error {
+    font-size: 1.3rem;
+    color: var(--rojo);
+    min-height: 1.6rem;
+}
+
+/* Selector de iconos (radiogroup) */
+.selector-icono {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.icono-opcion {
+    font-size: 2rem;
+    width: 4.4rem;
+    height: 4.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.2rem solid var(--gris-claro);
+    border-radius: var(--radio-pequeno);
+    background-color: var(--blanco);
+    cursor: pointer;
+    transition: all var(--transicion);
+}
+
+.icono-opcion:hover {
+    border-color: var(--naranja);
+}
+
+.icono-opcion[aria-checked="true"] {
+    border-color: var(--verde);
+    background-color: var(--verde-claro);
+    transform: scale(1.05);
+}
+
+/* --------------------------------------------------------------------------
+   7. Botones
+   -------------------------------------------------------------------------- */
+.boton {
+    font-family: inherit;
+    font-size: 1.6rem;
+    font-weight: 600;
+    padding: 1.1rem 1.8rem;
+    border: none;
+    border-radius: var(--radio-pequeno);
+    cursor: pointer;
+    transition: all var(--transicion);
+    text-align: center;
+}
+
+.boton--primario {
+    background-color: var(--verde);
+    color: var(--blanco);
+}
+
+.boton--primario:hover {
+    background-color: var(--verde-medio);
+    transform: translateY(-0.1rem);
+}
+
+.boton--secundario {
+    background-color: var(--gris-claro);
+    color: var(--gris-texto);
+}
+
+.boton--secundario:hover {
+    background-color: var(--gris-medio);
+    color: var(--blanco);
+}
+
+.boton--peligro {
+    background-color: var(--rojo);
+    color: var(--blanco);
+}
+
+.boton--peligro:hover {
+    background-color: var(--rojo-oscuro);
+}
+
+/* --------------------------------------------------------------------------
+   8. Lista de hábitos
+   -------------------------------------------------------------------------- */
+.lista__items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.lista__vacia {
+    color: var(--gris-medio);
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+/* Tarjeta de hábito */
+.habito {
+    border: 0.2rem solid var(--gris-claro);
+    border-radius: var(--radio);
+    padding: 1.6rem;
+    transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.habito--hecho {
+    border-color: var(--verde);
+    background-color: var(--verde-claro);
+}
+
+.habito__cabecera {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.habito__check {
+    flex-shrink: 0;
+    width: 4.8rem;
+    height: 4.8rem;
+    border-radius: 50%;
+    border: 0.3rem solid var(--verde);
+    background-color: var(--blanco);
+    color: var(--verde);
+    font-size: 2.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transicion);
+}
+
+.habito__check:hover {
+    background-color: var(--verde-claro);
+}
+
+.habito__check[aria-pressed="true"] {
+    background-color: var(--verde);
+    color: var(--blanco);
+}
+
+.habito__info {
+    flex: 1;
+    min-width: 14rem;
+}
+
+.habito__nombre {
+    font-size: 1.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.habito__icono {
+    font-size: 2rem;
+}
+
+.habito__rachas {
+    font-size: 1.4rem;
+    color: var(--gris-medio);
+    margin-top: 0.4rem;
+    display: flex;
+    gap: 1.6rem;
+    flex-wrap: wrap;
+}
+
+.habito__racha-num {
+    color: var(--naranja-oscuro);
+    font-weight: 700;
+}
+
+.habito__acciones {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.habito__accion {
+    width: 3.8rem;
+    height: 3.8rem;
+    border: 0.2rem solid var(--gris-claro);
+    border-radius: var(--radio-pequeno);
+    background-color: var(--blanco);
+    font-size: 1.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transicion);
+}
+
+.habito__accion:hover {
+    border-color: var(--naranja);
+    background-color: var(--naranja-claro);
+}
+
+/* Barra de progreso de 7 días */
+.habito__progreso-semana {
+    margin-top: 1.4rem;
+}
+
+.habito__progreso-label {
+    font-size: 1.3rem;
+    color: var(--gris-medio);
+    margin-bottom: 0.4rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.habito__barra {
+    height: 0.9rem;
+    background-color: var(--gris-claro);
+    border-radius: 999rem;
+    overflow: hidden;
+}
+
+.habito__barra-relleno {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde), var(--verde-medio));
+    border-radius: 999rem;
+    transition: width 0.4s ease;
+}
+
+/* Heatmap mensual */
+.heatmap {
+    margin-top: 1.4rem;
+}
+
+.heatmap__titulo {
+    font-size: 1.3rem;
+    color: var(--gris-medio);
+    margin-bottom: 0.6rem;
+}
+
+.heatmap__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.4rem;
+}
+
+.heatmap__dia {
+    aspect-ratio: 1 / 1;
+    border-radius: 0.4rem;
+    background-color: var(--gris-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: var(--gris-medio);
+}
+
+.heatmap__dia--hecho {
+    background-color: var(--verde);
+    color: var(--blanco);
+    font-weight: 600;
+}
+
+.heatmap__dia--hoy {
+    outline: 0.2rem solid var(--naranja);
+    outline-offset: -0.2rem;
+}
+
+.heatmap__dia--vacio {
+    background-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   9. Pie de página
+   -------------------------------------------------------------------------- */
+.pie {
+    background-color: var(--verde-oscuro);
+    color: var(--blanco);
+    text-align: center;
+    padding: 1.6rem;
+    font-size: 1.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. Toasts (notificaciones)
+   -------------------------------------------------------------------------- */
+.toasts {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    z-index: 1000;
+    width: calc(100% - 3.2rem);
+    max-width: 40rem;
+    pointer-events: none;
+}
+
+.toast {
+    background-color: var(--gris-texto);
+    color: var(--blanco);
+    padding: 1.2rem 1.6rem;
+    border-radius: var(--radio-pequeno);
+    font-size: 1.5rem;
+    box-shadow: var(--sombra-fuerte);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    animation: aparecer-toast 0.3s ease;
+    border-left: 0.5rem solid var(--verde);
+}
+
+.toast--exito {
+    border-left-color: var(--verde);
+}
+
+.toast--error {
+    border-left-color: var(--rojo);
+}
+
+.toast--info {
+    border-left-color: var(--naranja);
+}
+
+.toast--saliendo {
+    animation: salir-toast 0.3s ease forwards;
+}
+
+@keyframes aparecer-toast {
+    from { opacity: 0; transform: translateY(1rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes salir-toast {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(1rem); }
+}
+
+/* --------------------------------------------------------------------------
+   11. Modal
+   -------------------------------------------------------------------------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.6rem;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal__fondo {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(30, 60, 45, 0.55);
+    animation: aparecer-fondo 0.2s ease;
+}
+
+@keyframes aparecer-fondo {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal__caja {
+    position: relative;
+    background-color: var(--blanco);
+    border-radius: var(--radio);
+    padding: 2.4rem;
+    box-shadow: var(--sombra-fuerte);
+    width: 100%;
+    max-width: 42rem;
+    animation: aparecer-modal 0.25s ease;
+}
+
+@keyframes aparecer-modal {
+    from { opacity: 0; transform: scale(0.95) translateY(1rem); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal__titulo {
+    font-size: 2rem;
+    color: var(--verde-oscuro);
+    margin-bottom: 1.2rem;
+}
+
+.modal__texto {
+    font-size: 1.6rem;
+    margin-bottom: 2rem;
+    color: var(--gris-texto);
+}
+
+.modal__acciones {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.modal__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   12. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 48rem) {
+    .cabecera__titulo {
+        font-size: 2.4rem;
+    }
+
+    .cabecera__contenido {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .habito__acciones {
+        margin-left: auto;
+    }
+
+    .modal__acciones {
+        flex-direction: column-reverse;
+    }
+
+    .modal__acciones .boton {
+        width: 100%;
+    }
+}
+
+@media (max-width: 32rem) {
+    .habito__check {
+        width: 4.2rem;
+        height: 4.2rem;
+    }
+}
